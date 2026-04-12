@@ -53,7 +53,7 @@ def generar_pdf_inventario(df):
     for cat, total in resumen.items():
         pdf.cell(0, 10, f"- Total {cat}: {total}", ln=True)
         
-    return pdf.output(dest='S').encode('latin-1')
+    return bytes(pdf.output())
 
 def generar_pdf_a3():
     pdf = FPDF()
@@ -75,7 +75,7 @@ def generar_pdf_a3():
         pdf.set_font("Arial", size=12)
         pdf.multi_cell(0, 8, contenido)
         pdf.ln(5)
-    return pdf.output(dest='S').encode('latin-1')
+    return bytes(pdf.output())
 
 def generar_pdf_manual():
     pdf = FPDF()
@@ -94,7 +94,7 @@ def generar_pdf_manual():
         pdf.set_font("Arial", size=11)
         pdf.multi_cell(0, 8, desc)
         pdf.ln(4)
-    return pdf.output(dest='S').encode('latin-1')
+    return bytes(pdf.output())
 
 # --- LÓGICA DE SESIÓN (LOGIN) ---
 if 'autenticado' not in st.session_state:
